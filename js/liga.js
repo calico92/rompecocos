@@ -96,7 +96,7 @@
     try { const yo = await api('/yo'); sesion.poner(sesion.token, yo.nick); sesion.cocosA(yo.cocos); } catch (e) { /* sin conexión: se queda lo guardado */ }
   }
 
-  g.RC.liga = { api, sesion, resultado, mostrarRespuesta, premio, esc, abierta: !!API, refrescar };
+  g.RC.liga = { api, base: API, sesion, resultado, mostrarRespuesta, premio, esc, abierta: !!API, refrescar };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { pintarChip(); refrescar(); });
   else { pintarChip(); refrescar(); }
 })(window);
