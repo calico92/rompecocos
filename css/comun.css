@@ -93,3 +93,49 @@ select.btn{appearance:auto}
 }
 
 .juego-card .etiqueta-nuevo{align-self:flex-start;width:max-content;margin-left:0}
+
+/* ---------- Liga: nick, cocos, premios ---------- */
+.chip-liga{order:3;text-decoration:none;background:var(--tinta);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.chip-liga:hover{filter:brightness(1.2)}
+.menu a.menu-liga{font-weight:700}
+.liga-premio{position:fixed;right:16px;bottom:16px;max-width:340px;width:calc(100% - 32px);background:var(--papel);border:2px solid var(--amarillo);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:14px 16px;z-index:300;transform:translateY(140%);transition:transform .3s;display:flex;flex-direction:column;gap:8px}
+.liga-premio.visible{transform:none}
+.liga-premio .cerrar{position:absolute;top:4px;right:8px;border:0;background:none;font-size:1.4rem;color:var(--suave)}
+.premio-cocos{font-size:1.8rem;font-weight:900;color:var(--acento)}
+.premio-insignia{display:flex;gap:10px;align-items:center;background:#fffaf0;border-radius:12px;padding:8px}
+.premio-insignia .emoji{font-size:2.2rem}
+.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pestanas .btn{min-height:36px;padding:6px 12px;font-size:.92rem}
+.tabla-ranking{width:100%;border-collapse:collapse;background:var(--papel);border-radius:var(--radio);overflow:hidden}
+.tabla-ranking td,.tabla-ranking th{padding:9px 12px;border-bottom:1px solid var(--linea);text-align:left}
+.tabla-ranking td.num,.tabla-ranking th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tabla-ranking tr.yo{background:#fff6d9;font-weight:700}
+.tabla-ranking .medalla{font-size:1.2rem}
+.rejilla-insignias{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.insignia{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.insignia .emoji{font-size:2rem}
+.insignia.bloqueada{opacity:.55;filter:grayscale(1)}
+.insignia.legendaria{border-color:var(--amarillo);background:#fffaf0}
+.insignia small{color:var(--suave)}
+.datos-perfil{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.dato{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px;text-align:center}
+.dato b{display:block;font-size:1.6rem}
+.codigo-recup{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:800;letter-spacing:1px;background:#fff6d9;border:2px dashed var(--amarillo);border-radius:12px;padding:10px;text-align:center;user-select:all}
+.formulario{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.formulario input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font-size:1.05rem}
+.formulario label.casilla{display:flex;gap:8px;align-items:flex-start;font-size:.95rem}
+.error-form{color:var(--error);font-weight:600}
+/* Tests y cuestionarios */
+.test-caja{max-width:640px;margin:0 auto}
+.progreso{height:8px;background:var(--linea);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+.progreso span{display:block;height:100%;background:var(--acento-2);transition:width .25s}
+.opciones{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opciones button{text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--linea);background:var(--papel);font-size:1.02rem;min-height:52px}
+.opciones button:hover{border-color:var(--acento-2)}
+.pregunta{font-size:1.25rem;font-weight:700;line-height:1.35}
+.resultado-test{text-align:center}
+.resultado-test .grande{font-size:3.2rem;font-weight:900;color:var(--acento);line-height:1}
+.repaso li{margin:8px 0}
+.repaso .bien{color:var(--ok)}.repaso .mal{color:var(--error)}
+.repaso small{display:block;color:var(--suave)}
+.suave{color:var(--suave)}
