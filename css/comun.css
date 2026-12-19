@@ -1,0 +1,95 @@
+/* Rompecocos — estilos comunes */
+:root{
+  --fondo:#fbf6ee;
+  --papel:#ffffff;
+  --tinta:#2b2118;
+  --suave:#6f6257;
+  --linea:#e6dccd;
+  --acento:#c8462b;      /* rojo teja */
+  --acento-2:#1f6f6b;    /* verde azulejo */
+  --amarillo:#f2b632;
+  --ok:#2e8b57;
+  --error:#c0392b;
+  --sombra:0 2px 10px rgba(60,40,20,.08);
+  --radio:14px;
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fuente);background:var(--fondo);color:var(--tinta);line-height:1.55}
+a{color:var(--acento-2)}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer}
+
+/* Cabecera */
+.cabecera{background:var(--papel);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:50}
+.cabecera .dentro{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--tinta);letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo span.coco{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acento);color:#fff;font-size:1.1rem}
+.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.menu a{text-decoration:none;color:var(--tinta);padding:6px 10px;border-radius:999px;font-size:.95rem}
+.menu a:hover,.menu a[aria-current="page"]{background:var(--fondo)}
+.etiqueta-nuevo{display:inline-block;background:var(--amarillo);color:#3b2a00;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:middle;letter-spacing:.5px}
+
+/* Contenido */
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.8rem;line-height:1.2;margin:.4em 0 .3em;letter-spacing:-.5px}
+h2{font-size:1.3rem;margin:1.6em 0 .5em}
+.subtitulo{color:var(--suave);margin-top:0}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px}
+.texto{max-width:760px}
+.texto p,.texto li{color:#3d3128}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);padding:8px 14px;border-radius:10px;font-weight:600;min-height:40px}
+.btn:hover{border-color:#cdbfa9}
+.btn.primario{background:var(--acento);border-color:var(--acento);color:#fff}
+.btn.primario:hover{filter:brightness(1.05)}
+.btn.secundario{background:var(--acento-2);border-color:var(--acento-2);color:#fff}
+.btn.activo{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select.btn{appearance:auto}
+
+/* Marcadores */
+.marcadores{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.marcador{background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.marcador b{font-size:1.05rem}
+
+/* Aviso / modal */
+.velo{position:fixed;inset:0;background:rgba(30,20,10,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.velo.abierto{display:flex}
+.modal{background:var(--papel);border-radius:18px;max-width:440px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+.modal h3{margin:.2em 0 .4em;font-size:1.4rem}
+.modal p{color:var(--suave)}
+.modal .barra{justify-content:center}
+
+/* Espacio para anuncios (AdSense). Dejar vacío hasta tener la aprobación. */
+.hueco-anuncio{min-height:0;margin:16px auto;text-align:center}
+.hueco-anuncio:empty{display:none}
+
+/* Rejilla de juegos en portada */
+.rejilla-juegos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.juego-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:16px;box-shadow:var(--sombra);transition:transform .12s}
+.juego-card:hover{transform:translateY(-2px)}
+.juego-card .icono{font-size:2rem}
+.juego-card h3{margin:0;font-size:1.15rem}
+.juego-card p{margin:0;color:var(--suave);font-size:.95rem}
+.juego-card.destacado{border:2px solid var(--amarillo);background:#fffaf0}
+
+/* Pie */
+.pie{border-top:1px solid var(--linea);background:var(--papel);margin-top:30px}
+.pie .dentro{max-width:1100px;margin:0 auto;padding:18px 16px;color:var(--suave);font-size:.9rem;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.pie a{color:var(--suave)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-size:.95rem;opacity:0;transition:opacity .2s;z-index:200;pointer-events:none}
+.toast.visible{opacity:1}
+
+@media (max-width:640px){
+  h1{font-size:1.45rem}
+  .menu{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}
+  .menu a{white-space:nowrap}
+}
+
+.juego-card .etiqueta-nuevo{align-self:flex-start;width:max-content;margin-left:0}
