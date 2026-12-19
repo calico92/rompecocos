@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria de Abuela · Juego de parejas online gratis | Rompecocos</title>
+<meta name="description" content="Juego de memoria de parejas con las cosas de casa de la abuela: la lata de galletas con hilos, el pato de porcelana, la tele con tapete... Del día o libre.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  #tablero{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;max-width:640px;margin:10px auto}
+  .carta{aspect-ratio:3/4;border:0;border-radius:12px;padding:0;position:relative;cursor:pointer;background:transparent;perspective:600px}
+  .carta>span{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;box-shadow:var(--sombra)}
+  .carta .dorso{background:repeating-linear-gradient(45deg,#c8462b 0 8px,#b23d25 8px 16px);font-size:1.6rem;border:3px solid #fff}
+  .carta .cara{background:#fffdf7;border:1px solid var(--linea);transform:rotateY(180deg);padding:4px}
+  .carta.vista .dorso{transform:rotateY(180deg)}
+  .carta.vista .cara{transform:rotateY(0)}
+  .carta.hecha .cara{background:#eaf7ef;border-color:var(--ok)}
+  .cara .emoji{font-size:clamp(1.4rem,6vw,2.4rem)}
+  .cara small{font-size:clamp(.55rem,1.8vw,.75rem);text-align:center;line-height:1.15;color:var(--suave);margin-top:4px}
+  .marcadores{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html">Ajedrez</a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>🧓 Memoria de Abuela</h1>
+  <p class="subtitulo">Encuentra las parejas de las cosas que había en casa de la abuela. Cuantos menos movimientos, mejor memoria.</p>
+  <div class="barra">
+    <button class="btn activo" data-modo="diario">📅 Del día</button>
+    <button class="btn" data-modo="libre">🎲 Libre</button>
+    <select id="nivel" class="btn" aria-label="Nivel">
+      <option value="facil">Fácil (8 parejas)</option>
+      <option value="normal">Normal (12 parejas)</option>
+      <option value="dificil">Difícil (18 parejas)</option>
+    </select>
+    <button class="btn primario" id="nueva">Nueva partida</button>
+  </div>
+  <h2 id="titulo-partida" style="font-size:1.05rem;margin:12px 0 6px"></h2>
+  <div class="barra marcadores">
+    <span class="marcador">⏱️ <b id="tiempo">0:00</b></span>
+    <span class="marcador">👆 Movimientos: <b id="movs">0</b></span>
+    <span class="marcador">✅ Parejas: <b id="parejas">0</b></span>
+  </div>
+  <div id="tablero" aria-label="Cartas de memoria"></div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se juega</h2>
+    <p>Da la vuelta a dos cartas. Si son iguales, se quedan boca arriba. Si no, se vuelven a tapar: acuérdate de dónde estaban. Cada par de cartas que levantas es un <b>movimiento</b>.</p>
+    <h2>Trucos de memoria</h2>
+    <ul>
+      <li><b>Recorre el tablero en orden</b>, por filas, en vez de tocar al azar.</li>
+      <li>Ponles <b>historia</b>: «el gato se ha comido las galletas de la esquina».</li>
+      <li>La partida perfecta tiene tantos movimientos como parejas. En difícil, eso ya es suerte de lotería.</li>
+    </ul>
+    <p>La partida del día es igual para todo el mundo y cuenta para la liga. En difícil (18 parejas), los que lo hacen con menos movimientos se llevan la insignia <i>Memoria de Elefante Jubilado</i>.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/memoria.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilla la Croqueta · Test de reflejos online | Rompecocos</title>
+<meta name="description" content="Test de reflejos con humor: pulsa en cuanto salga la croqueta, pero ni se te ocurra tocar el pimiento de Padrón. Mide tu tiempo de reacción en milisegundos.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .zona{user-select:none;-webkit-user-select:none;touch-action:manipulation;border-radius:20px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:background .15s;padding:16px;text-align:center;margin-top:10px}
+  .zona.espera{background:#e9dfcf}
+  .zona.croqueta{background:#ffe7a3}
+  .zona.pimiento{background:#cfe8c4}
+  .zona.aviso{background:#f4efe6}
+  #plato{width:170px;height:120px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 55%,#e8e2d6 56%,#fff 70%);box-shadow:0 6px 14px rgba(0,0,0,.15);display:grid;place-items:center}
+  .croqueta{display:block;width:96px;height:52px;border-radius:30px;background:radial-gradient(circle at 30% 30%,#f2b35a 0 6%,transparent 7%),radial-gradient(circle at 60% 60%,#c77a2a 0 5%,transparent 6%),radial-gradient(circle at 75% 35%,#e9a24c 0 5%,transparent 6%),linear-gradient(160deg,#e3a04b,#b8692a);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12)}
+  .pimiento{font-size:4rem}
+  #mensaje{font-size:1.25rem;font-weight:800;min-height:1.6em}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html">Ajedrez</a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>🍤 Pilla la Croqueta</h1>
+  <p class="subtitulo">Test de reflejos: toca en cuanto salga la croqueta. Si sale un pimiento de Padrón, ni lo toques: unos pican y otros no.</p>
+  <div class="barra">
+    <button class="btn primario" id="empezar">▶️ Empezar (12 rondas)</button>
+    <span class="marcador">🏆 Tu mejor media: <b id="record">—</b></span>
+  </div>
+  <div id="zona" class="zona espera" role="button" tabindex="0" aria-label="Zona de juego: tócala cuando salga la croqueta">
+    <div id="plato"></div>
+    <div id="mensaje">Pulsa «Empezar» cuando estés listo.</div>
+    <small class="suave">En el ordenador también vale la barra espaciadora.</small>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo funciona</h2>
+    <ul>
+      <li>Son <b>12 rondas</b>. Espera con el plato vacío: la croqueta sale cuando menos te lo esperas.</li>
+      <li>Toca en cuanto la veas. Medimos tu <b>tiempo de reacción en milisegundos</b>.</li>
+      <li>Pulsar antes de tiempo, tocar el pimiento o dejar escapar la croqueta cuenta como <b>1 segundo</b>.</li>
+    </ul>
+    <h2>¿Qué es un buen tiempo?</h2>
+    <p>La mayoría de la gente reacciona a algo que ve en unos 250-350 ms. Por debajo de 250 ms tienes reflejos de portero de discoteca. El tiempo depende también de tu pantalla y de tu móvil, así que compárate sobre todo contigo.</p>
+    <p>La primera partida de cada día cuenta como reto del día en la liga. La mejor media te acerca a la insignia <i>Reflejos de Croquetera</i>.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/croqueta.js"></script>
+</body>
+</html>

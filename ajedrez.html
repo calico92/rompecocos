@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problema de ajedrez del día · Mate en 2 online gratis | Rompecocos</title>
+<meta name="description" content="Un problema de ajedrez nuevo cada día: mate en 2 jugando con blancas, para principiantes y aficionados. Con pistas, solución explicada y más problemas libres.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  #tablero{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;border:6px solid #5b3d26;border-radius:8px;margin:10px 0;box-shadow:var(--sombra)}
+  .casilla{position:relative;border:0;padding:0;display:grid;place-items:center;cursor:pointer;font-size:clamp(1.6rem,8.5vw,2.9rem);line-height:1}
+  .casilla.clara{background:#f0d9b5}.casilla.oscura{background:#b58863}
+  .casilla.ultima{box-shadow:inset 0 0 0 100px rgba(242,182,50,.35)}
+  .casilla.origen{box-shadow:inset 0 0 0 100px rgba(31,111,107,.45)}
+  .casilla.destino::after{content:'';width:26%;height:26%;border-radius:50%;background:rgba(31,111,107,.55)}
+  .casilla.captura{box-shadow:inset 0 0 0 4px rgba(31,111,107,.8)}
+  .casilla.pista{box-shadow:inset 0 0 0 5px #2ec4b6}
+  .pieza.blanca{color:#fff;text-shadow:0 0 2px #000,0 0 1px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+  .pieza.negra{color:#1d1612}
+  .casilla i{position:absolute;font-style:normal;font-size:.62rem;font-weight:700;opacity:.65}
+  .casilla i.fila{left:3px;top:2px}.casilla i.col{right:3px;bottom:1px}
+  #estado{font-weight:700;min-height:1.5em;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html" aria-current="page">Ajedrez</a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>♟️ Problema de ajedrez del día</h1>
+  <p class="subtitulo">Mate en 2: juegan blancas. Encuentra la jugada que da mate en la siguiente, defiendan como defiendan las negras.</p>
+  <div class="barra">
+    <button class="btn activo" data-modo="diario">📅 Del día</button>
+    <button class="btn" data-modo="libre">🎲 Libre</button>
+    <button class="btn primario" id="otro" hidden>Otro problema</button>
+  </div>
+  <h2 id="titulo-partida" style="font-size:1.05rem;margin:12px 0 6px"></h2>
+  <div class="barra">
+    <span class="marcador">⏱️ <b id="tiempo">0:00</b></span>
+    <span class="marcador">❌ Fallos: <b id="fallos">0</b></span>
+    <span class="marcador">💡 Pistas: <b id="pistas-usadas">0</b></span>
+  </div>
+  <p id="estado" role="status"></p>
+  <div id="tablero" aria-label="Tablero de ajedrez"></div>
+  <div class="barra">
+    <button class="btn" id="pista">💡 Pista</button>
+    <button class="btn" id="reiniciar">↩️ Volver a empezar</button>
+    <button class="btn" id="solucion">👀 Ver solución</button>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se resuelve un mate en 2</h2>
+    <p>Mueves tú (blancas), responden las negras y vuelves a mover dando <b>jaque mate</b>. La primera jugada se llama <b>la clave</b>: tiene que funcionar contra <b>todas</b> las defensas. Aquí las negras siempre eligen la defensa más dura.</p>
+    <ul>
+      <li>Toca una pieza blanca y verás sus casillas posibles. Toca el destino para mover.</li>
+      <li>Si la clave no es la buena, te enseñamos cómo se defienden las negras y vuelves a probar.</li>
+      <li>La <b>pista</b> te señala la pieza. Una segunda pista te dice también adónde va.</li>
+    </ul>
+    <h2>Trucos para encontrar la clave</h2>
+    <ul>
+      <li><b>Mira primero al rey negro:</b> ¿a qué casillas puede escapar? La clave suele quitarle la última.</li>
+      <li><b>No siempre es un jaque.</b> Muchas veces la mejor jugada es tranquila y deja a las negras sin buenas respuestas.</li>
+      <li>Repasa <b>jaques, capturas y amenazas</b>, en ese orden.</li>
+    </ul>
+    <p>Los problemas los ha generado y comprobado un ordenador: cada uno tiene una sola jugada clave. Hay uno distinto cada día del año. Resolverlo a la primera, sin pistas, cuenta para la insignia <i>Jaque a la Suegra</i>.</p>
+    <p class="suave">Las jugadas se comprueban con <a href="https://github.com/jhlywa/chess.js" rel="noopener">chess.js</a> (licencia BSD).</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/chess.min.js"></script>
+<script src="js/ajedrez-datos.js"></script>
+<script src="js/ajedrez.js"></script>
+</body>
+</html>
