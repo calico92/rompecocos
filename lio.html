@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lío en la Comunidad · Juego de misterio online con amigos o bots | Rompecocos</title>
+<meta name="description" content="Juego de misterio online gratis: descubre qué vecino la lió, qué hizo y dónde. Crea una sala para jugar con amigos, juega con desconocidos o contra bots.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .lio-entrada{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+  .lio-entrada .tarjeta h2{margin:0 0 6px;font-size:1.15rem}
+  .lio-entrada .tarjeta p{margin:0 0 10px;color:var(--suave)}
+  .lio-nombre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .lio-nombre input,#codigo{padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;min-width:0}
+  .codigo-grande{font-size:2.6rem;font-weight:800;letter-spacing:.18em;font-variant-numeric:tabular-nums;margin:6px 0}
+  #lista-espera{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+  #lista-espera li{background:var(--fondo);border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center}
+  .btn.mini{padding:4px 10px;font-size:.85rem}
+  #turno{font-size:1.05rem;margin:8px 0;padding:10px 14px;background:#fffaf0;border:2px solid var(--amarillo);border-radius:12px}
+  #jugadores{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .lio-jugador{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;min-width:120px}
+  .lio-jugador.turno{border:2px solid var(--acento);box-shadow:0 0 0 3px rgba(200,70,43,.12)}
+  .lio-jugador.soy{background:#f2fbf8}
+  .lio-jugador.sospecha{opacity:.6}
+  .lio-jugador small{color:var(--suave)}
+  #mis-cartas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+  .lio-carta{border-radius:10px;padding:8px 10px;font-weight:700;font-size:.92rem;border:1px solid var(--linea)}
+  .lio-carta.vecino{background:#fdeee9}.lio-carta.fechoria{background:#eef6ff}.lio-carta.lugar{background:#eef8ef}
+  .lio-grupo{margin-bottom:8px}
+  .lio-opciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .lio-op{border:1px solid var(--linea);background:var(--papel);border-radius:999px;padding:6px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+  .lio-op.descartada{color:var(--suave);background:#f4efe6}
+  .lio-op.elegida{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  #acciones .barra{margin-top:8px}
+  .lio-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+  #libreta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lio-col h4{margin:0 0 4px;font-size:.9rem}
+  .lio-nota{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--linea);background:var(--papel);border-radius:8px;padding:5px 7px;margin-bottom:4px;font:inherit;font-size:.8rem;cursor:pointer}
+  .lio-nota small{color:var(--suave);font-size:.72rem}
+  .lio-nota.fuera span{text-decoration:line-through;color:var(--suave)}
+  .lio-nota.mano{background:#f4efe6}
+  .lio-nota.duda{background:#fff6dc}
+  .lio-nota.sobre{background:#e6f6ec;border-color:var(--ok);font-weight:700}
+  #registro{list-style:none;padding:0;margin:0;max-height:360px;overflow-y:auto;font-size:.9rem;display:grid;gap:4px}
+  #registro li{padding:5px 8px;border-radius:8px;background:var(--fondo)}
+  #registro li.privado{background:#fff1cc;font-weight:600}
+  #frases{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  #bocadillos{position:fixed;left:50%;top:80px;transform:translateX(-50%);display:grid;gap:6px;z-index:60;pointer-events:none}
+  .lio-bocadillo{background:var(--tinta);color:#fff;padding:8px 14px;border-radius:999px;box-shadow:var(--sombra);font-weight:600}
+  #estado-conexion{color:var(--error);font-weight:600}
+  @media (max-width:760px){.lio-cols{grid-template-columns:1fr}#libreta{grid-template-columns:1fr 1fr 1fr;gap:4px}.lio-nota{font-size:.72rem;padding:4px 5px}}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html" aria-current="page">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>🏢 Lío en la Comunidad</h1>
+  <p class="subtitulo">Alguien del edificio la ha liado. Descubre <b>quién</b> fue, <b>qué</b> hizo y <b>dónde</b>, antes que el resto de vecinos. Para 3 a 6 jugadores, con amigos, con desconocidos o con bots.</p>
+  <p id="estado-conexion" role="status"></p>
+  <div id="bocadillos" aria-live="polite"></div>
+
+  <section data-pantalla="entrada">
+    <p id="cerrado" class="tarjeta" hidden>Las salas abren muy pronto. ¡Vuelve en un rato!</p>
+    <div class="tarjeta">
+      <div id="nombre-libre" class="lio-nombre"><label for="mi-nombre">Tu nombre en la partida:</label><input id="mi-nombre" maxlength="16" placeholder="Por ejemplo, Vecina del 5º" autocomplete="off"><small class="suave">Sin datos personales. Con <a href="perfil.html">un nick de la liga</a>, las partidas suman cocos 🥥.</small></div>
+      <p id="nombre-liga" class="suave" style="margin:0"></p>
+      <button class="btn primario" id="volver" hidden>↩️ Volver a mi partida (sala <span id="volver-codigo"></span>)</button>
+    </div>
+    <div class="lio-entrada">
+      <div class="tarjeta"><h2>🤖 Jugar ya con bots</h2><p>Tú contra 3 vecinos-bot. Sin esperas.</p><button class="btn primario" id="btn-bots">Jugar con bots</button></div>
+      <div class="tarjeta"><h2>👫 Sala con amigos</h2><p>Crea una sala privada y pasa el código por WhatsApp. Si faltáis, añade bots.</p><button class="btn primario" id="btn-amigos">Crear sala</button></div>
+      <div class="tarjeta"><h2>🌍 Con desconocidos</h2><p>Te juntamos con quien esté buscando partida. Si en 45 segundos no hay gente, entran bots.</p><button class="btn primario" id="btn-publica">Buscar partida</button></div>
+      <div class="tarjeta"><h2>🔑 Tengo un código</h2><p>Únete a la sala de un amigo.</p><form id="form-codigo" class="lio-nombre"><input id="codigo" inputmode="numeric" maxlength="5" placeholder="5 números" aria-label="Código de sala"><button class="btn primario">Entrar</button></form></div>
+    </div>
+  </section>
+
+  <section data-pantalla="espera" hidden class="tarjeta">
+    <small>Código de la sala</small>
+    <div class="codigo-grande" id="codigo-sala"></div>
+    <p id="tipo-sala" class="suave"></p>
+    <button class="btn" id="copiar-enlace"><span id="compartir-sala">📲 Invitar por WhatsApp o copiar el enlace</span></button>
+    <ul id="lista-espera"></ul>
+    <p id="contador-espera" class="suave"></p>
+    <div class="barra" id="controles-anfitrion"><button class="btn" id="anadir-bot">🤖 Añadir bot</button><button class="btn primario" id="empezar">▶️ Empezar partida</button></div>
+    <p id="espera-invitado" class="suave">Esperando a que el anfitrión empiece la partida…</p>
+    <button class="btn" id="salir-espera">Salir de la sala</button>
+  </section>
+
+  <section data-pantalla="partida" hidden>
+    <div id="turno" role="status"></div>
+    <div id="jugadores"></div>
+    <h3 style="margin:10px 0 0">Tus cartas <small class="suave">(seguro que NO son la solución)</small></h3>
+    <div id="mis-cartas"></div>
+    <div class="lio-cols">
+      <div>
+        <div id="acciones" class="tarjeta" hidden>
+          <h3 style="margin-top:0">¿Qué haces?</h3>
+          <div class="barra"><button class="btn" id="btn-chisme" hidden></button><button class="btn" id="btn-registrar"></button></div>
+          <p class="suave" style="margin:10px 0 6px">O elige quién, qué y dónde para cotillear (te enseñan una carta) o para acusar:</p>
+          <div id="selectores"></div>
+          <div class="barra"><button class="btn primario" id="btn-cotillear" disabled>🗨️ Cotillear</button><button class="btn" id="btn-acusar" disabled>☝️ Acusar</button></div>
+        </div>
+        <h3>📒 Tu libreta</h3>
+        <p class="suave" style="margin-top:0">Se rellena sola con lo que vas sabiendo. Toca una carta sin datos para marcarla tú: ❓ sospecho · ✖ descartada.</p>
+        <div id="libreta"></div>
+      </div>
+      <div>
+        <h3>🗞️ Lo que pasa en el edificio</h3>
+        <ul id="registro" aria-live="polite"></ul>
+        <div id="frases"></div>
+        <p><button class="btn" id="abandonar">🚪 Salir de la partida</button></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se juega a Lío en la Comunidad</h2>
+    <p>Al empezar, se esconden en un sobre <b>un vecino</b>, <b>una fechoría</b> y <b>un lugar</b>. El resto de cartas se reparten: las que tienes en la mano seguro que no son la solución. Gana quien acuse primero el trío correcto.</p>
+    <ul>
+      <li><b>🗨️ Cotillear:</b> preguntas por un vecino, una fechoría y un lugar. El primer jugador que tenga alguna te enseña <b>una</b> en secreto. Los demás solo ven que te ha enseñado algo.</li>
+      <li><b>🔦 Registrar el edificio</b> (una vez por partida): sale una pista pública para todos.</li>
+      <li><b>💬 Chismes</b> (uno por partida): mirar por la mirilla una carta de otro, entretener a alguien en el rellano para que pierda su turno, o que el portero te chive una carta inocente.</li>
+      <li><b>☝️ Acusar:</b> si aciertas, ganas. Si fallas, quedas «bajo sospecha»: ya no puedes ganar, pero sigues enseñando cartas.</li>
+    </ul>
+    <h2>Trucos</h2>
+    <ul>
+      <li>Fíjate en quién <b>no tiene ninguna</b> de las cartas por las que preguntan: es información gratis.</li>
+      <li>Pregunta por alguna carta tuya para «apretar» en las otras dos sin dar pistas.</li>
+      <li>Cada turno dura 1 minuto. Si te vas, un bot juega en tu lugar hasta que vuelvas.</li>
+    </ul>
+    <p class="suave">Juego original de Rompecocos. Los vecinos y sus fechorías son inventados: cualquier parecido con tu comunidad es pura casualidad.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/lio.js"></script>
+</body>
+</html>
