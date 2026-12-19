@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rueda de reconocimiento · Juego de deducción diario | Rompecocos</title>
+<meta name="description" content="Un caso nuevo cada día en Villaricota del Monte: lee las pistas, descarta sospechosos y detén al culpable. Juego de lógica gratis, con humor y totalmente ficticio.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .expediente{background:#fffdf6;border:1px solid var(--linea);border-left:6px solid var(--acento);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .expediente p{margin:.3em 0 .6em}
+  #pistas{margin:8px 0 12px;padding-left:22px}
+  #pistas li{margin:6px 0;font-weight:600}
+  #pistas li.inutil{font-weight:400;font-style:italic;color:var(--suave);list-style:none;margin-left:-22px}
+  #rueda{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+  .sospechoso{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px;display:flex;flex-direction:column;transition:opacity .2s}
+  .sospechoso .foto{position:relative;border-radius:10px;overflow:hidden}
+  .sospechoso svg{display:block;width:100%;height:auto}
+  .placa{position:absolute;bottom:6px;left:6px;background:#2b2118;color:#fff;font-weight:800;border-radius:6px;padding:1px 8px}
+  .sello{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid #1f6f6b;color:#1f6f6b;background:rgba(255,255,255,.85);font-weight:900;padding:2px 10px;border-radius:6px;letter-spacing:1px}
+  .sello.rojo{border-color:var(--acento);color:var(--acento)}
+  .sospechoso h3{margin:8px 0 2px;font-size:1.05rem}
+  .sospechoso h3 small{display:block;font-weight:600;color:var(--acento)}
+  .senas{font-size:.82rem;color:var(--suave);margin:2px 0 6px}
+  .sospechoso dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:.88rem;margin:0}
+  .sospechoso dt{color:var(--suave)}.sospechoso dd{margin:0;font-weight:600}
+  .coartada{font-size:.86rem;margin:8px 0}
+  .acciones{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+  .acciones .btn{padding:8px 6px;font-size:.88rem}
+  .acciones [data-acusar]{grid-column:1 / -1}
+  .mania{font-size:.84rem;margin:8px 0 0;color:#5b4a3c}
+  .frase{font-size:.86rem;font-style:italic;color:var(--acento-2);margin:0 0 8px}
+  #pistas .fuente{font-weight:800;color:var(--acento-2)}
+  #titular{background:#fff6dc;border:1px dashed #e0b04a;border-radius:10px;padding:8px 12px;margin:8px 0}
+  #rueda.ocho{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .sospechoso.descartado{opacity:.45}
+  .sospechoso.inocente{opacity:.55;background:#f1f7f6}
+  .sospechoso.culpable{border:3px solid var(--acento);box-shadow:0 0 0 4px #f6d2c8}
+  @media (max-width:560px){
+    #rueda,#rueda.ocho{grid-template-columns:1fr 1fr;gap:8px}
+    .sospechoso{padding:6px}
+    .sospechoso h3{font-size:.92rem}
+    .senas,.coartada,.mania,.frase{font-size:.74rem}
+    .sospechoso dl{font-size:.74rem;gap:1px 5px}
+    .acciones{grid-template-columns:1fr}
+    .acciones .btn{font-size:.8rem;padding:7px 4px}
+  }
+  .aviso-ficcion{font-size:.85rem;color:var(--suave);border-top:1px dashed var(--linea);padding-top:10px;margin-top:14px}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html" aria-current="page">Rueda de reconocimiento<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Rueda de reconocimiento <span class="etiqueta-nuevo">NUEVO</span></h1>
+  <p class="subtitulo" id="titulo-caso">Caso del día</p>
+  <div class="barra">
+    <button class="btn activo" data-nivel="normal">🙂 Normal · 6 sospechosos</button>
+    <button class="btn" data-nivel="dificil">🧠 Difícil · 8 sospechosos</button>
+  </div>
+
+  <div class="expediente">
+    <div id="relato"></div>
+    <h2 style="font-size:1.1rem;margin:10px 0 0">🗂️ Pistas</h2>
+    <ol id="pistas"></ol>
+    <p id="titular" hidden></p>
+    <div class="barra">
+      <button class="btn secundario" id="btn-pista">🔍 Otra pista</button>
+      <button class="btn" id="btn-becario">🧑‍🎓 Pista del becario (gratis)</button>
+      <span class="marcador">🏅 <b id="puntos">100</b> puntos</span>
+    </div>
+  </div>
+
+  <div id="rueda" aria-label="Sospechosos"></div>
+
+  <div class="barra">
+    <button class="btn" id="btn-hoy" hidden>📅 Volver al caso del día</button>
+    <button class="btn primario" id="btn-extra">🎲 Caso extra</button>
+  </div>
+  <div class="marcadores">
+    <div class="marcador">📁 Casos: <b id="st-jugados">0</b></div>
+    <div class="marcador">🔥 Racha: <b id="st-racha">0</b></div>
+    <div class="marcador">🏆 Mejor racha: <b id="st-mejor">0</b></div>
+    <div class="marcador">⭐ Media: <b id="st-media">—</b></div>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se juega</h2>
+    <p>Cada día, la <strong>Brigada de Casos Imposibles</strong> de Villaricota del Monte recibe un caso nuevo: una croqueta desaparecida, una paella con chorizo, un wifi con la contraseña cambiada... En la rueda hay seis sospechosos, y solo uno es culpable.</p>
+    <ul>
+      <li>Lee las <strong>pistas</strong>. Todas son ciertas sobre el culpable.</li>
+      <li>Compara cada pista con las <strong>fichas</strong> (edad, altura, señas, mascota, coartada...) y pulsa <strong>«Descartar»</strong> para tachar a quien no encaje.</li>
+      <li>Si te atascas, pide <strong>otra pista</strong> (−10 puntos). La del becario es gratis... y no sirve para nada.</li>
+      <li>Pulsa <strong>«Interrogar»</strong> para escuchar a cada sospechoso. Es para reírse: no da pistas.</li>
+      <li>Elige nivel: <strong>Normal</strong> (6 sospechosos) o <strong>Difícil</strong> (8 sospechosos). Cada nivel tiene su propio caso del día.</li>
+      <li>Cuando lo tengas claro, pulsa <strong>«Detener»</strong>. Si te equivocas, pierdes 25 puntos.</li>
+    </ul>
+    <p>El caso del día es <strong>el mismo para todo el mundo</strong>: compara tu puntuación con tu familia o tus amigos. Los crímenes, sitios, testigos y coartadas van rotando para que <strong>no se repitan en semanas</strong>. Si te quedas con ganas, juega un <strong>caso extra</strong>.</p>
+    <h2>Trucos de detective</h2>
+    <ul>
+      <li>Las pistas de <strong>edad y altura</strong> suelen descartar a varios de golpe.</li>
+      <li>Fíjate en lo que <strong>no</strong> llevaba el culpable: también descarta.</li>
+      <li>Una <strong>coartada confirmada</strong> deja libre a esa persona.</li>
+    </ul>
+    <p class="aviso-ficcion">🎭 <strong>Todo es inventado.</strong> Villaricota del Monte, la Brigada de Casos Imposibles, la comisaria Calatrava y todos los sospechosos son ficticios; los dibujos se generan al azar. Cualquier parecido con la realidad es pura coincidencia. El culpable se decide solo con las pistas, nunca por su aspecto.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/rueda-datos.js"></script>
+<script src="js/rueda.js"></script>
+</body>
+</html>

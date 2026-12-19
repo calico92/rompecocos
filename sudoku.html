@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku online gratis en español · Sudoku del día | Rompecocos</title>
+<meta name="description" content="Juega al sudoku online gratis y sin registro: sudoku del día, cuatro niveles (fácil, medio, difícil y experto), notas, pistas y guardado automático.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .zona-juego{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:20px;align-items:start}
+  #sudoku{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;background:var(--tinta);border:3px solid var(--tinta);border-radius:10px;gap:1px;overflow:hidden;user-select:none}
+  .celda{border:0;background:#fff;font-size:clamp(1.05rem,4.6vw,1.75rem);font-weight:500;color:#3a3a3a;display:grid;place-items:center;padding:0;aspect-ratio:1;font-variant-numeric:tabular-nums}
+  .celda.fija{color:var(--tinta);font-weight:800}
+  .celda.borde-d{border-right:2px solid var(--tinta)}
+  .celda.borde-a{border-bottom:2px solid var(--tinta)}
+  .celda.zona{background:#f6efe3}
+  .celda.igual{background:#e3f0ee}
+  .celda.seleccionada{background:#ffe7a3}
+  .celda.mal{color:var(--error);background:#fde8e5;font-weight:700}
+  .celda.con-notas{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);font-size:clamp(.5rem,1.9vw,.72rem);font-weight:500;color:var(--suave);padding:2px}
+  .celda.con-notas span{display:grid;place-items:center}
+  .teclado{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:12px}
+  .teclado button{font-size:1.3rem;font-weight:700;padding:10px 0;border-radius:10px;border:1px solid var(--linea);background:#fff}
+  .teclado button.agotado{opacity:.35}
+  .acciones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .panel h2{margin-top:0}
+  @media (max-width:820px){.zona-juego{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html" aria-current="page">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Sudoku online</h1>
+  <p class="subtitulo" id="titulo-partida">Sudoku del día</p>
+
+  <div class="zona-juego">
+    <section>
+      <div class="barra">
+        <button class="btn activo" data-modo="diario">📅 Del día</button>
+        <button class="btn" data-modo="libre">🎲 Libre</button>
+        <select id="nivel" class="btn" aria-label="Nivel">
+          <option value="facil">Fácil</option>
+          <option value="medio">Medio</option>
+          <option value="dificil">Difícil</option>
+          <option value="experto">Experto</option>
+        </select>
+      </div>
+      <div class="marcadores">
+        <div class="marcador">⏱️ <b id="tiempo">0:00</b></div>
+        <div class="marcador">💡 Pistas: <b id="pistas-usadas">0</b></div>
+      </div>
+      <div id="sudoku" role="grid" aria-label="Tablero de sudoku"></div>
+      <div class="teclado" aria-label="Números">
+        <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+        <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+        <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+      </div>
+      <div class="acciones">
+        <button class="btn" id="btn-notas" aria-pressed="false">✏️ Notas</button>
+        <button class="btn" id="btn-borrar">⌫ Borrar</button>
+        <button class="btn" id="btn-pista">💡 Pista</button>
+        <button class="btn" id="btn-reiniciar">↺ Reiniciar</button>
+      </div>
+      <div class="barra">
+        <button class="btn secundario" id="btn-comprobar">✔️ Comprobar</button>
+        <button class="btn primario" id="btn-nueva">Nuevo sudoku</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="hueco-anuncio"><!-- Anuncio AdSense (lateral) --></div>
+      <div class="tarjeta texto">
+        <h2>Cómo se juega</h2>
+        <p>Rellena las casillas vacías con números del 1 al 9 de forma que <strong>ningún número se repita</strong> en la misma fila, en la misma columna ni en el mismo cuadrado de 3×3.</p>
+        <ul>
+          <li><strong>Toca una casilla</strong> y después un número. En el ordenador también puedes usar el teclado y las flechas.</li>
+          <li><strong>Notas (tecla N):</strong> apunta los números posibles en pequeño, como en el papel.</li>
+          <li><strong>Pista:</strong> rellena la casilla seleccionada con el número correcto.</li>
+          <li><strong>Comprobar:</strong> mientras juegas no se te chiva nada. Cuando quieras, pulsa «Comprobar» y los errores se marcan en rojo; la marca se quita al tocar esa casilla.</li>
+          <li>La partida <strong>se guarda sola</strong>: puedes cerrar y seguir luego.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>El sudoku del día</h2>
+    <p>Cada día hay un sudoku nuevo por nivel, <strong>el mismo para todo el mundo</strong>. Así puedes compararte con tus amigos o con la familia: al terminar, pulsa «Compartir» y manda tu tiempo por WhatsApp sin desvelar la solución. Si te quedas con ganas, la <strong>partida libre</strong> genera sudokus ilimitados.</p>
+    <h2>Trucos para empezar</h2>
+    <ul>
+      <li><strong>Busca el número que más aparece.</strong> Si ya hay siete «5», mira en qué cuadrados faltan y dónde pueden ir.</li>
+      <li><strong>Casilla única:</strong> si en una casilla solo cabe un número, ya está.</li>
+      <li><strong>Lugar único:</strong> si en una fila un número solo puede ir en un sitio, ponlo aunque esa casilla admita otros.</li>
+      <li><strong>Usa las notas en los niveles difíciles.</strong> Sin apuntar, a partir del nivel difícil es muy fácil liarse.</li>
+    </ul>
+    <h2>Niveles</h2>
+    <p><strong>Fácil</strong> (unas 40 cifras de partida), <strong>medio</strong> (unas 33), <strong>difícil</strong> (unas 28) y <strong>experto</strong> (unas 24). Todos los sudokus tienen <strong>una única solución</strong>.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/sudoku.js"></script>
+</body>
+</html>

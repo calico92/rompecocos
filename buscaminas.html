@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscaminas online gratis · Clásico, sin descargas | Rompecocos</title>
+<meta name="description" content="Juega al buscaminas clásico online gratis: principiante, intermedio y experto. Primer clic seguro, banderas con pulsación larga en el móvil y récords.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .panel-minas{display:inline-flex;flex-direction:column;gap:10px;max-width:100%}
+  .marco{background:#cfc4b2;border-radius:12px;padding:10px;max-width:100%;overflow-x:auto}
+  .estado{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .lcd{background:#2b2118;color:#ffb347;font-weight:800;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:6px;min-width:64px;text-align:center}
+  #cara{font-size:1.5rem;background:#fff;border:1px solid var(--linea);border-radius:10px;width:46px;height:42px}
+  #tablero{--lado:34px;display:grid;gap:2px;width:max-content;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  #tablero.ancho{--lado:28px}
+  .casilla{width:var(--lado);height:var(--lado);border:0;border-radius:5px;background:linear-gradient(#fdfaf4,#e9dfcf);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);font-weight:800;font-size:1rem;padding:0;display:grid;place-items:center}
+  .casilla:hover{filter:brightness(1.04)}
+  .casilla.abierta{background:#f4efe6;box-shadow:none;cursor:default}
+  .casilla.mina{background:#f5b7ad}
+  @media (max-width:640px){#tablero{--lado:30px}#tablero.ancho{--lado:26px}}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="buscaminas.html" aria-current="page">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Buscaminas online</h1>
+  <p class="subtitulo">El clásico de siempre, gratis y sin descargas. El primer clic nunca es una mina.</p>
+
+  <div class="barra">
+    <select id="nivel" class="btn" aria-label="Nivel">
+      <option value="principiante">Principiante (9×9, 10 minas)</option>
+      <option value="intermedio">Intermedio (16×16, 40 minas)</option>
+      <option value="experto">Experto (16×30, 99 minas)</option>
+    </select>
+    <button class="btn" id="modo-bandera" aria-pressed="false">🚩 Modo bandera</button>
+    <button class="btn primario" id="nueva">Nueva partida</button>
+  </div>
+
+  <div class="panel-minas">
+    <div class="marco">
+      <div class="estado">
+        <span class="lcd" title="Minas por marcar">💣 <span id="minas">10</span></span>
+        <button id="cara" aria-label="Nueva partida">🙂</button>
+        <span class="lcd" title="Tiempo">⏱️ <span id="tiempo">0:00</span></span>
+      </div>
+      <div id="tablero" role="grid" aria-label="Tablero de buscaminas"></div>
+    </div>
+    <div class="marcadores"><div class="marcador">🏆 Tu récord en este nivel: <b id="record">—</b></div></div>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se juega al buscaminas</h2>
+    <p>El objetivo es <strong>abrir todas las casillas que no esconden una mina</strong>. Cada número indica cuántas minas hay en las ocho casillas que lo rodean.</p>
+    <ul>
+      <li><strong>Clic</strong>: abre una casilla. Si está vacía, se abren solas las de alrededor.</li>
+      <li><strong>Clic derecho</strong> (o <strong>pulsación larga</strong> en el móvil, o el botón «Modo bandera»): pon o quita una bandera donde creas que hay mina.</li>
+      <li><strong>Clic sobre un número</strong> que ya tenga a su alrededor todas sus banderas: abre de golpe el resto de casillas vecinas.</li>
+    </ul>
+    <h2>Trucos</h2>
+    <ul>
+      <li><strong>El 1 en una esquina:</strong> si un 1 solo toca una casilla cerrada, ahí hay una mina segura.</li>
+      <li><strong>El patrón 1-2-1</strong> en una pared: las minas están debajo de los dos «1».</li>
+      <li><strong>Empieza por el centro:</strong> suele abrir zonas más grandes.</li>
+      <li>Si llegas a un punto en el que hay que adivinar, hazlo <strong>cuanto antes</strong>: perder pronto cuesta menos tiempo.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/buscaminas.js"></script>
+</body>
+</html>

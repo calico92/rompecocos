@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solitario online gratis (Klondike) · Reparto del día | Rompecocos</title>
+<meta name="description" content="Juega al solitario clásico Klondike online gratis y sin registro: robar de 1 o de 3, deshacer ilimitado, autocompletar y un reparto del día igual para todos.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .tapete{background:#1f6f4a;background:radial-gradient(circle at 50% 30%,#2a8a5c,#1b5e3f);border-radius:16px;padding:12px;--w:min(calc((100vw - 104px) / 7), 96px);--h:calc(var(--w) * 1.4)}
+  .mesa-juego{user-select:none;-webkit-user-select:none}
+  .fila-alta{display:grid;grid-template-columns:repeat(7,var(--w));gap:6px;justify-content:center;margin-bottom:14px}
+  .columnas{display:grid;grid-template-columns:repeat(7,var(--w));gap:6px;justify-content:center;align-items:start}
+  .ranura{position:relative;width:var(--w);height:var(--h)}
+  #descarte{position:relative}
+  .abanico{position:absolute;top:0}
+  .col{position:relative;width:var(--w);min-height:var(--h)}
+  .en-columna{position:absolute;left:0}
+  .carta{width:var(--w);height:var(--h);border-radius:calc(var(--w) * .09);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);position:relative;cursor:pointer;font-weight:800}
+  .carta .esq{position:absolute;top:3px;left:5px;font-size:calc(var(--w) * .2);line-height:1}
+  .carta .centro{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--w) * .45);padding-top:12%}
+  .carta.roja{color:#c62828}.carta.negra{color:#1d1d1d}
+  .carta.dorso{background:repeating-linear-gradient(45deg,#c8462b 0 6px,#a83a22 6px 12px);border:3px solid #fff}
+  .carta.dorso .cuenta{position:absolute;bottom:4px;right:6px;color:#fff;font-size:.75rem;font-weight:700}
+  .carta.elegida{outline:3px solid var(--amarillo);outline-offset:1px;transform:translateY(-2px)}
+  .hueco{width:var(--w);height:var(--h);border:2px dashed rgba(255,255,255,.4);border-radius:calc(var(--w) * .09);display:grid;place-items:center;color:rgba(255,255,255,.55);font-weight:800;font-size:1.2rem;cursor:pointer}
+  @media (max-width:520px){.carta .esq{left:3px}}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html" aria-current="page">Solitario</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Solitario online</h1>
+  <p class="subtitulo" id="titulo-partida">Reparto del día</p>
+
+  <div class="barra">
+    <button class="btn activo" data-modo="diario">📅 Del día</button>
+    <button class="btn" data-modo="libre">🎲 Libre</button>
+    <select id="robar" class="btn" aria-label="Cartas que se roban">
+      <option value="1">Robar de 1 en 1</option>
+      <option value="3">Robar de 3 en 3</option>
+    </select>
+    <button class="btn" id="deshacer">↶ Deshacer</button>
+    <button class="btn secundario" id="auto" hidden>⚡ Autocompletar</button>
+    <button class="btn primario" id="nueva">Nueva partida</button>
+  </div>
+  <div class="marcadores">
+    <div class="marcador">⏱️ <b id="tiempo">0:00</b></div>
+    <div class="marcador">🔁 Movimientos: <b id="movimientos">0</b></div>
+  </div>
+
+  <div class="tapete">
+    <div class="mesa-juego">
+      <div class="fila-alta">
+        <div class="ranura" id="mazo" title="Mazo: toca para robar"></div>
+        <div class="ranura" id="descarte"></div>
+        <div></div>
+        <div class="ranura" id="base-0"></div>
+        <div class="ranura" id="base-1"></div>
+        <div class="ranura" id="base-2"></div>
+        <div class="ranura" id="base-3"></div>
+      </div>
+      <div class="columnas">
+        <div class="col" id="col-0"></div><div class="col" id="col-1"></div><div class="col" id="col-2"></div>
+        <div class="col" id="col-3"></div><div class="col" id="col-4"></div><div class="col" id="col-5"></div><div class="col" id="col-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo del juego) --></div>
+
+  <section class="texto">
+    <h2>Cómo se juega al solitario</h2>
+    <p>El objetivo es llevar las 52 cartas a las <strong>cuatro bases</strong> (arriba a la derecha), una por palo, en orden del As al Rey.</p>
+    <ul>
+      <li><strong>Toca una carta y después el sitio donde la quieres poner.</strong> En las columnas puedes mover también grupos de cartas boca arriba.</li>
+      <li>En las columnas, las cartas se colocan en <strong>orden descendente y alternando colores</strong>: un 7 negro sobre un 8 rojo.</li>
+      <li>En un hueco vacío de la mesa solo puede ir un <strong>Rey</strong>.</li>
+      <li><strong>Doble clic</strong> sobre una carta para mandarla directa a su base.</li>
+      <li>Toca el <strong>mazo</strong> para robar. Cuando se acaba, tócalo otra vez para darle la vuelta.</li>
+    </ul>
+    <h2>Robar de 1 o de 3</h2>
+    <p>Robando de una en una, casi todas las partidas se pueden ganar: ideal para relajarse. Robando de tres en tres es el solitario «de toda la vida», más difícil y más de pensar.</p>
+    <h2>Consejos</h2>
+    <ul>
+      <li><strong>Destapa primero las columnas con más cartas boca abajo.</strong></li>
+      <li>No vacíes una columna si no tienes un Rey para ponerle.</li>
+      <li>No tengas prisa por subir cartas a las bases: a veces las necesitas en la mesa.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/solitario.js"></script>
+</body>
+</html>
