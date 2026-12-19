@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emojis para copiar y pegar · Buscador en español | Rompecocos</title>
+<meta name="description" content="Copia y pega emojis con un clic. Buscador en español (risa, fiesta, comida, España…), los más usados, tus recientes y una frase para juntar varios.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  #buscar{width:100%;font-size:1.1rem;padding:12px 14px;border-radius:14px;border:2px solid var(--linea);background:var(--papel)}
+  #buscar:focus{outline:none;border-color:var(--acento)}
+  #grupos{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+  #grupos .btn{white-space:nowrap;flex:0 0 auto}
+  #rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px;background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:8px;min-height:120px}
+  .emoji{font-size:1.9rem;line-height:1;border:0;background:transparent;border-radius:10px;padding:6px 0;cursor:pointer}
+  .emoji:hover,.emoji:focus-visible{background:#fff3d6}
+  .emoji:active{transform:scale(.9)}
+  .frase{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  #frase{flex:1 1 240px;font-size:1.3rem;padding:8px 12px;border-radius:12px;border:1px solid var(--linea);min-height:48px}
+  #resultado{min-height:1.4em;color:var(--suave);margin:6px 0}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html">Ajedrez</a>
+    <a href="herramientas.html" aria-current="page">🧰 Herramientas<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>😀 Emojis para copiar y pegar</h1>
+  <p class="subtitulo">Toca un emoji y ya está copiado. Pégalo en WhatsApp, Instagram, TikTok o donde quieras.</p>
+  <input id="buscar" type="search" placeholder="Busca en español: risa, fiesta, corazón, paella, España…" aria-label="Buscar emoji" autocomplete="off">
+  <div id="grupos" role="toolbar" aria-label="Grupos de emojis"></div>
+  <p id="resultado" role="status"></p>
+  <div id="rejilla"></div>
+  <div class="frase">
+    <input id="frase" type="text" placeholder="Tu frase con emojis" aria-label="Tu frase">
+    <button class="btn primario" id="copiar-frase" type="button">Copiar frase</button>
+    <button class="btn" id="borrar-frase" type="button">Borrar</button>
+    <label class="btn"><input type="checkbox" id="anadir"> Añadir a la frase al tocar</label>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo de la herramienta) --></div>
+
+  <section class="texto">
+    <h2>Cómo copiar emojis</h2>
+    <ul>
+      <li><b>Toca un emoji</b>: se copia solo. Luego mantén pulsado (o Ctrl+V en el ordenador) donde quieras pegarlo.</li>
+      <li><b>Busca en español</b>: «jaja», «cumple», «calor», «gato»… Vale escribir sin tildes.</li>
+      <li>Con <b>«Añadir a la frase»</b> puedes juntar varios emojis y copiarlos todos a la vez.</li>
+      <li>Los últimos que copias se guardan en <b>Recientes</b>, solo en tu navegador.</li>
+    </ul>
+    <h2>¿Por qué un emoji se ve distinto en otro móvil?</h2>
+    <p>Cada sistema (Android, iPhone, Windows) dibuja los emojis a su manera. El emoji es el mismo, pero cambia el dibujo. Los muy nuevos pueden salir como un cuadradito en móviles antiguos, por eso aquí solo están los que funcionan en casi todos.</p>
+    <p class="suave">Nombres de los emojis en español: <a href="https://emojibase.dev" rel="noopener">Emojibase</a> (licencia MIT), basados en los datos de Unicode.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/herramientas.js"></script>
+<script src="js/emojis-datos.js"></script>
+<script src="js/emojis.js"></script>
+</body>
+</html>

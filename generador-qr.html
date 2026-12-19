@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de códigos QR gratis · Wifi, WhatsApp, enlaces | Rompecocos</title>
+<meta name="description" content="Crea códigos QR gratis y sin registro: para un enlace, la clave del wifi, WhatsApp, teléfono, correo o texto. Descarga en PNG o SVG. Se hace todo en tu navegador.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .tipos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .zona-qr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+  @media (max-width:760px){.zona-qr{grid-template-columns:1fr}}
+  .campos label{display:block;font-weight:700;margin:10px 0 4px}
+  .campos input[type=text],.campos input[type=url],.campos input[type=tel],.campos input[type=email],.campos input[type=password],.campos textarea,.campos select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--linea);background:var(--papel);font:inherit}
+  .campos textarea{min-height:90px;resize:vertical}
+  .resultado-qr{background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:16px;text-align:center;position:sticky;top:12px}
+  #lienzo{margin:0 auto;display:block;image-rendering:pixelated;border-radius:6px}
+  #vacio{color:var(--suave);padding:60px 10px}
+  .ajustes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:10px;font-size:.9rem}
+  .ajustes input[type=color]{width:38px;height:30px;border:0;background:none;padding:0;vertical-align:middle}
+  #aviso-contraste{color:var(--error);font-weight:600}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html">Ajedrez</a>
+    <a href="herramientas.html" aria-current="page">🧰 Herramientas<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>🔳 Generador de códigos QR</h1>
+  <p class="subtitulo">Gratis, sin registro y sin caducidad. El QR se crea en tu navegador: lo que escribes no se envía a ningún sitio.</p>
+  <div class="tipos" role="toolbar" aria-label="Tipo de QR">
+    <button class="btn" data-tipo="enlace" type="button">🔗 Enlace</button>
+    <button class="btn" data-tipo="wifi" type="button">📶 Wifi</button>
+    <button class="btn" data-tipo="whatsapp" type="button">💬 WhatsApp</button>
+    <button class="btn" data-tipo="telefono" type="button">📞 Teléfono</button>
+    <button class="btn" data-tipo="correo" type="button">✉️ Correo</button>
+    <button class="btn" data-tipo="texto" type="button">📝 Texto</button>
+  </div>
+  <div class="zona-qr">
+    <div class="campos">
+      <div data-panel="enlace"><label for="enlace">Dirección web</label><input id="enlace" type="url" placeholder="https://www.ejemplo.com" autocomplete="off"></div>
+      <div data-panel="wifi" hidden>
+        <label for="wifi-red">Nombre de la red (SSID)</label><input id="wifi-red" type="text" autocomplete="off">
+        <label for="wifi-cifrado">Seguridad</label>
+        <select id="wifi-cifrado"><option value="WPA">WPA / WPA2 / WPA3 (la normal)</option><option value="WEP">WEP (antigua)</option><option value="nopass">Sin contraseña</option></select>
+        <div id="fila-clave"><label for="wifi-clave">Contraseña</label><input id="wifi-clave" type="password" autocomplete="off">
+        <label style="font-weight:400"><input type="checkbox" id="ver-clave"> Mostrar contraseña</label></div>
+        <label style="font-weight:400"><input type="checkbox" id="wifi-oculta"> Es una red oculta</label>
+        <p class="suave">Ideal para pegarlo en la nevera o en el piso de alquiler: tus invitados se conectan apuntando con la cámara. La contraseña no se guarda ni sale de tu ordenador.</p>
+      </div>
+      <div data-panel="whatsapp" hidden>
+        <label for="wa-numero">Número de teléfono</label><input id="wa-numero" type="tel" placeholder="600 123 456 (si no es de España, con prefijo: +33…)">
+        <label for="wa-mensaje">Mensaje ya escrito (opcional)</label><textarea id="wa-mensaje" placeholder="Hola, quería información sobre…"></textarea>
+      </div>
+      <div data-panel="telefono" hidden><label for="telefono">Número de teléfono</label><input id="telefono" type="tel" placeholder="600 123 456"></div>
+      <div data-panel="correo" hidden>
+        <label for="correo">Correo</label><input id="correo" type="email" placeholder="nombre@ejemplo.com">
+        <label for="correo-asunto">Asunto (opcional)</label><input id="correo-asunto" type="text">
+        <label for="correo-texto">Mensaje (opcional)</label><textarea id="correo-texto"></textarea>
+      </div>
+      <div data-panel="texto" hidden><label for="texto">Texto</label><textarea id="texto" placeholder="Cualquier texto: una nota, un código, un poema…"></textarea></div>
+    </div>
+    <div class="resultado-qr">
+      <p id="vacio">Rellena los datos y aquí aparecerá tu QR.</p>
+      <canvas id="lienzo" hidden aria-label="Código QR"></canvas>
+      <p id="info" class="suave"></p>
+      <p id="aviso-contraste" hidden>⚠️ Poco contraste entre los colores: puede que algunos móviles no lo lean.</p>
+      <div class="ajustes campos">
+        <label style="margin:0;font-weight:400">Color <input type="color" id="color" value="#000000"></label>
+        <label style="margin:0;font-weight:400">Fondo <input type="color" id="fondo" value="#ffffff"></label>
+        <label style="margin:0;font-weight:400">Corrección
+          <select id="correccion" style="width:auto"><option value="L">Baja</option><option value="M" selected>Media</option><option value="Q">Alta</option><option value="H">Máxima</option></select></label>
+      </div>
+      <div id="descargas" class="barra" style="justify-content:center" hidden>
+        <select id="tamano" class="btn" aria-label="Tamaño del PNG"><option value="300">300 px</option><option value="600" selected>600 px</option><option value="1200">1200 px</option><option value="2000">2000 px (imprimir)</option></select>
+        <button class="btn primario" id="png" type="button">⬇️ PNG</button>
+        <button class="btn" id="svg" type="button">⬇️ SVG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo de la herramienta) --></div>
+
+  <section class="texto">
+    <h2>Para qué sirve cada tipo</h2>
+    <ul>
+      <li><b>Enlace:</b> tu web, la carta del bar, un vídeo, un formulario…</li>
+      <li><b>Wifi:</b> se conectan a tu red sin tener que dictar la contraseña.</li>
+      <li><b>WhatsApp:</b> abre un chat contigo, con el mensaje ya escrito si quieres.</li>
+      <li><b>Teléfono y correo:</b> llaman o te escriben con un toque.</li>
+    </ul>
+    <h2>Consejos para que se lea bien</h2>
+    <ul>
+      <li>Mejor <b>oscuro sobre claro</b>. Al revés, algunos lectores fallan.</li>
+      <li>Para imprimir, descarga en <b>SVG o PNG grande</b>, y que mida al menos 2 × 2 cm.</li>
+      <li>Si lo vas a poner en un sitio donde se puede rayar o manchar, usa corrección <b>Alta</b> o <b>Máxima</b>.</li>
+      <li>Antes de imprimir cien, <b>pruébalo con tu móvil</b>.</li>
+    </ul>
+    <h2>¿Caduca?</h2>
+    <p>No. Estos QR guardan la información dentro del propio código, sin pasar por ningún servidor, así que funcionan para siempre. Ojo: si el enlace deja de existir, el QR llevará a una página rota.</p>
+    <p class="suave">Generado con <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="noopener">qrcode-generator</a> de Kazuhiko Arase (licencia MIT). «Código QR» es marca registrada de DENSO WAVE INCORPORATED.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/herramientas.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/qr.js"></script>
+</body>
+</html>

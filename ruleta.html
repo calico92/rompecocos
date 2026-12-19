@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta para sortear nombres online · Ruleta aleatoria | Rompecocos</title>
+<meta name="description" content="Ruleta aleatoria para sortear nombres u opciones: quién friega, qué cenamos, quién paga los cafés… Gira, comparte el resultado y quita al ganador para seguir sorteando.">
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  .zona-ruleta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:18px;align-items:start;margin-top:10px}
+  @media (max-width:760px){.zona-ruleta{grid-template-columns:1fr}}
+  .rueda{position:relative;width:min(100%,460px);margin:0 auto}
+  #ruleta{width:100%;aspect-ratio:1;display:block;cursor:pointer;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #flecha{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #2b2118;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
+  #flecha.baila{animation:baila .5s ease-in-out 2}
+  @keyframes baila{50%{transform:translateX(-50%) translateY(-6px)}}
+  #girar{display:block;margin:14px auto 0;font-size:1.2rem;padding:12px 32px}
+  #titulo,#opciones{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--linea);background:var(--papel);font:inherit}
+  #opciones{min-height:220px;resize:vertical}
+  .plantillas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .plantillas .btn{font-size:.85rem;padding:6px 10px}
+  #historial{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="cabecera"><div class="dentro">
+  <a class="logo" href="index.html"><span class="coco">🥥</span>Rompecocos</a>
+  <nav class="menu" aria-label="Juegos">
+    <a href="sudoku.html">Sudoku</a>
+    <a href="solitario.html">Solitario</a>
+    <a href="mahjong.html">Mahjong</a>
+    <a href="buscaminas.html">Buscaminas</a>
+    <a href="sopa-de-letras.html">Sopa de letras</a>
+    <a href="rueda-de-reconocimiento.html">Rueda de reconocimiento</a>
+    <a href="ajedrez.html">Ajedrez</a>
+    <a href="herramientas.html" aria-current="page">🧰 Herramientas<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="tests.html">Tests<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="lio.html">🏢 Lío en la Comunidad<span class="etiqueta-nuevo">NUEVO</span></a>
+    <a href="liga.html" class="menu-liga">🏆 Liga<span class="etiqueta-nuevo">NUEVO</span></a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>🎡 Ruleta para sortear</h1>
+  <p class="subtitulo">Escribe los nombres u opciones, uno por línea, y que decida la ruleta. Se acabaron las discusiones (o empiezan otras).</p>
+  <div class="zona-ruleta">
+    <div>
+      <div class="rueda"><div id="flecha" aria-hidden="true"></div><canvas id="ruleta" aria-label="Ruleta: tócala para girar"></canvas></div>
+      <button class="btn primario" id="girar" type="button">🎯 ¡Girar!</button>
+    </div>
+    <div>
+      <label for="titulo"><b>¿Qué sorteamos?</b></label>
+      <input id="titulo" type="text" maxlength="60" placeholder="Por ejemplo: ¿Quién friega hoy?">
+      <div class="plantillas">
+        <button class="btn" data-plantilla="friega" type="button">🧽 Quién friega</button>
+        <button class="btn" data-plantilla="cena" type="button">🍳 Qué cenamos</button>
+        <button class="btn" data-plantilla="paga" type="button">☕ Quién paga</button>
+        <button class="btn" data-plantilla="sino" type="button">🤔 Sí o no</button>
+        <button class="btn" data-plantilla="plan" type="button">🗓️ Plan del sábado</button>
+        <button class="btn" data-plantilla="numero" type="button">🔢 Del 1 al 10</button>
+      </div>
+      <label for="opciones"><b>Opciones</b> <span class="suave">(una por línea, hasta 60)</span></label>
+      <textarea id="opciones"></textarea>
+      <div class="barra">
+        <button class="btn" id="mezclar" type="button">🔀 Mezclar</button>
+        <button class="btn" id="vaciar" type="button">🗑️ Vaciar</button>
+        <label class="btn"><input type="checkbox" id="quitar"> Quitar al que sale</label>
+      </div>
+      <div id="caja-historial" hidden>
+        <b>Últimos resultados</b>
+        <ol id="historial"></ol>
+        <button class="btn" id="borrar-historial" type="button">Borrar historial</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hueco-anuncio"><!-- Anuncio AdSense (debajo de la herramienta) --></div>
+
+  <section class="texto">
+    <h2>Cómo usar la ruleta</h2>
+    <ul>
+      <li>Escribe una opción por línea. Si repites una, tiene <b>más posibilidades</b> de salir.</li>
+      <li>Pulsa <b>Girar</b> o toca la ruleta. Gana lo que quede debajo de la flecha.</li>
+      <li>Con <b>«Quitar al que sale»</b> puedes hacer un orden de turnos o un amigo invisible por rondas.</li>
+      <li>Tus opciones se guardan solo en tu navegador para la próxima vez.</li>
+    </ul>
+    <h2>¿Es de verdad al azar?</h2>
+    <p>Sí. Cada giro usa el generador de números aleatorios del navegador (el mismo que se usa para cosas de seguridad). Nadie puede amañarla… salvo que pongas tu nombre tres veces.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="dentro">
+  <span>© Rompecocos · Juegos de lógica gratis en español</span>
+  <span><a href="sobre-nosotros.html">Sobre nosotros</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="aviso-legal.html">Aviso legal</a></span>
+</div></footer>
+
+<script src="js/comun.js"></script>
+<script src="js/liga.js"></script>
+<script src="js/herramientas.js"></script>
+<script src="js/ruleta.js"></script>
+</body>
+</html>
