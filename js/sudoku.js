@@ -182,6 +182,7 @@
     pintar();
     guardarPartida();
     const n = st.marcados.length;
+    if (n) st.errores = (st.errores || 0) + n;
     if (!n) aviso('👌 Todo bien de momento. ¡Sigue así!');
     else aviso(n === 1 ? 'Hay 1 número mal, marcado en rojo.' : 'Hay ' + n + ' números mal, marcados en rojo.');
   }
@@ -246,6 +247,7 @@
         { texto: 'Otro sudoku', accion: () => { modo = 'libre'; nueva(true); } }
       ]
     });
+    if (RC.liga) RC.liga.resultado({ juego: 'sudoku', modo: modo === 'diario' ? 'dia' : 'extra', nivel, segundos: seg, datos: { pistas: st.pistasUsadas, errores: st.errores || 0 } });
   }
 
   // ---------- Eventos ----------

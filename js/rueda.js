@@ -230,7 +230,8 @@
     const semilla = esExtra ? (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0 : hash('rueda-' + fecha + '-' + nivel);
     caso = generarCaso(dia, semilla, N);
     const previo = !esExtra && guardar.leer(claveDia(), null);
-    est = previo && Array.isArray(previo.fallos) ? previo : { vistas: 1, inutil: 0, fallos: [], descartes: [], resuelto: false, puntos: 100 };
+    est = previo && Array.isArray(previo.fallos) ? previo : { vistas: 1, inutil: 0, fallos: [], descartes: [], resuelto: false, puntos: 100, inicio: Date.now() };
+    if (!est.inicio) est.inicio = Date.now();
     est.vistas = Math.min(Math.max(1, est.vistas), caso.pistas.length);
     pintarTodo();
   }
@@ -359,6 +360,7 @@
     if (!extra) lineas.push('Mañana, nuevo caso en ' + D.pueblo + '.');
     modal({ titulo: '¡Caso resuelto!', texto: lineas,
       botones: [{ texto: 'Compartir', clase: 'primario', accion: () => compartir(txt) }, { texto: 'Caso extra', accion: () => cargar(true) }] });
+    if (RC.liga) RC.liga.resultado({ juego: 'rueda', modo: extra ? 'extra' : 'dia', nivel, segundos: Math.round((Date.now() - est.inicio) / 1000), datos: { puntos: est.puntos, fallos: est.fallos.length, pistas: est.vistas } });
   }
 
   function apuntarStats() {

@@ -155,6 +155,7 @@
     const txt = '🥥 Rompecocos · ' + $('#titulo-partida').textContent + ' («' + st.tema + '»)\n🔤 ' + st.palabras.length + ' palabras en ' + formatoTiempo(seg);
     modal({ titulo: '¡Todas encontradas!', texto: ['«' + st.tema + '» en ' + formatoTiempo(seg) + '.', 'Ojo avizor, como el portero de una discoteca.'],
       botones: [{ texto: 'Compartir', clase: 'primario', accion: () => compartir(txt) }, { texto: 'Otra sopa', accion: () => { modo = 'libre'; nueva(true); } }] });
+    if (RC.liga) RC.liga.resultado({ juego: 'sopa', modo: modo === 'diario' ? 'dia' : 'extra', nivel: dific, segundos: seg });
   }
 
   $('#nueva').addEventListener('click', () => { modo = 'libre'; nueva(true); });

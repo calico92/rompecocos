@@ -142,6 +142,7 @@
     if (esRecord) { guardar.escribir(clave, seg); $('#record').textContent = formatoTiempo(seg); }
     const texto = '🥥 Rompecocos · Buscaminas ' + N.nombre + '\n💣 Despejado en ' + formatoTiempo(seg) + (esRecord ? ' 🏆' : '');
     modal({ titulo: '¡Campo despejado!', texto: ['Tiempo: ' + formatoTiempo(seg), esRecord ? '🏆 ¡Nuevo récord personal!' : 'Tu récord: ' + formatoTiempo(rec)], botones: [{ texto: 'Compartir', clase: 'primario', accion: () => compartir(texto) }, { texto: 'Otra partida', accion: nueva }] });
+    if (RC.liga) RC.liga.resultado({ juego: 'buscaminas', modo: 'extra', nivel, segundos: seg });
   }
 
   // ---------- Eventos (ratón y táctil) ----------

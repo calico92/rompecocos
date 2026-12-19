@@ -198,6 +198,7 @@
     const txt = '🥥 Rompecocos · Solitario ' + $('#titulo-partida').textContent + '\n🃏 Resuelto en ' + formatoTiempo(seg) + ' y ' + st.movimientos + ' movimientos';
     modal({ titulo: '¡Solitario completado!', texto: ['Tiempo: ' + formatoTiempo(seg) + ' · Movimientos: ' + st.movimientos, 'Ni la abuela en la mesa camilla lo habría hecho mejor.'],
       botones: [{ texto: 'Compartir', clase: 'primario', accion: () => compartir(txt) }, { texto: 'Otra partida', accion: () => { modo = 'libre'; nueva(true); } }] });
+    if (RC.liga) RC.liga.resultado({ juego: 'solitario', modo: modo === 'diario' ? 'dia' : 'extra', nivel: String(robar), segundos: seg });
   }
 
   $('#deshacer').addEventListener('click', () => { if (!historial.length) return; st = JSON.parse(historial.pop()); sel = null; pintar(); guardarPartida(); });
